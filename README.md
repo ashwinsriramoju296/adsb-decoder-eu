@@ -1,3 +1,7 @@
+# signal-orbit
+
+EU rebrand of `junzis/pyModeS`. License: GPL-3.0.
+
 # pyModeS
 
 Fast decoder for Mode-S and ADS-B messages in Python. Ground-up v3 rewrite of `pyModeS` with a single unified `decode()` function.
