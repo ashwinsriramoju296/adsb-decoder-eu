@@ -34,6 +34,7 @@ __all__ = [
     "df",
     "hex2bin",
     "hex2int",
+    "is_hex_message",
     "icao",
     "idcode",
     "typecode",
@@ -189,3 +190,31 @@ def cprNL(lat: float) -> int:
     ``pyModeS.position._cpr``.
     """
     return _cprNL(lat)
+
+
+def is_hex_message(msg: str) -> bool:
+    """Return ``True`` if ``msg`` is a non-empty, even-length hex string.
+
+    This is a small convenience for stream-filtering code that wants
+    to drop obviously malformed lines before handing them to
+    :func:`pyModeS.decode`. It checks only the shape of the string,
+    not the Mode-S CRC.
+
+    >>> is_hex_message("8D406B902015A678D4D220AA4BDA")
+    True
+    >>> is_hex_message("not hex")
+    False
+    >>> is_hex_message("")
+    False
+    >>> is_hex_message("8D4")
+    False
+    """
+    if not isinstance(msg, str) or not msg:
+        return False
+    if len(msg) % 2:
+        return False
+    try:
+        int(msg, 16)
+    except ValueError:
+        return False
+    return True

@@ -162,3 +162,16 @@ class TestCprNL:
             now = util.cprNL(float(lat_deg))
             assert now <= prev
             prev = now
+
+
+class TestIsHexMessage:
+    def test_accepts_even_length_hex(self) -> None:
+        assert util.is_hex_message("8D406B902015A678D4D220AA4BDA") is True
+        assert util.is_hex_message("0") is False
+        assert util.is_hex_message("8D") is True
+
+    def test_rejects_empty_odd_and_non_hex(self) -> None:
+        assert util.is_hex_message("") is False
+        assert util.is_hex_message("8D4") is False
+        assert util.is_hex_message("not hex") is False
+        assert util.is_hex_message("8G") is False
