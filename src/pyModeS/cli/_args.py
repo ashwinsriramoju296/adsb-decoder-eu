@@ -12,204 +12,69 @@ import argparse
 from pyModeS.cli._parse import parse_network, parse_surface_ref
 
 
-def build_parser() -> argparse.ArgumentParser:
-    """Build the top-level ``modes`` argument parser with both subcommands."""
-    parser = argparse.ArgumentParser(
-        prog="modes",
-        description=(
-            "pyModeS command-line tool. Use `modes decode MESSAGE` for one-shot "
-            "decoding or `modes live --network HOST:PORT` for streaming."
-        ),
-    )
-    subparsers = parser.add_subparsers(dest="command", metavar="SUBCOMMAND")
-
-    _add_decode_parser(subparsers)
-    _add_live_parser(subparsers)
-
-    return parser
-
-
-def _add_decode_parser(
-    subparsers: argparse._SubParsersAction,  # type: ignore[type-arg]
-) -> None:
-    decode_p = subparsers.add_parser(
-        "decode",
-        help="Decode a single hex message or a file of hex messages.",
-        description=(
-            "Decode one Mode-S/ADS-B hex message and print the result as JSON, "
-            "or decode a file of hex messages (one per line) as JSON lines."
-        ),
-        epilog=(
-            "Examples:\n"
-            "  modes decode 8D406B902015A678D4D220AA4BDA\n"
-            "  modes decode 8D40058B58C901375147EFD09357 --reference 49.0 6.0\n"
-            "  modes decode 8D406B902015A678D4D220AA4BDA --compact | jq .\n"
-            "  modes decode --file captures/lfbo.csv --surface-ref LFBO\n"
-            "  modes decode --file - --compact < capture.log\n"
-        ),
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-
-    # Positional MESSAGE OR --file PATH (but not both)
-    input_group = decode_p.add_mutually_exclusive_group(required=True)
-    input_group.add_argument(
-        "message",
-        nargs="?",
-        default=None,
-        help="Single hex message to decode (14 or 28 hex chars).",
-    )
-    input_group.add_argument(
-        "--file",
-        metavar="PATH",
-        default=None,
-        help="Read hex messages from a file (one per line or 'timestamp,hex' CSV). "
-        "Use '-' for stdin.",
-    )
-
-    decode_p.add_argument(
-        "--compact",
-        action="store_true",
-        help="Emit one-line JSON instead of pretty-printed (default: pretty).",
-    )
-    decode_p.add_argument(
-        "--full-dict",
-        action="store_true",
-        help="Populate every key in the canonical schema (missing = null).",
-    )
-    decode_p.add_argument(
-        "--uplink",
-        action="store_true",
-        help="Decode ground-to-air Mode-S interrogations (UF) instead of replies.",
-    )
-    decode_p.add_argument(
-        "--include-meteo",
-        action="store_true",
-        help="Include heuristic Comm-B BDS 4,4/4,5 meteorological inference.",
-    )
-    decode_p.add_argument(
-        "--reference",
-        nargs=2,
-        type=float,
-        metavar=("LAT", "LON"),
-        default=None,
-        help="Airborne CPR reference (lat, lon). Only valid with a single "
-        "positional MESSAGE â€” not with --file.",
-    )
-    decode_p.add_argument(
-        "--surface-ref",
-        metavar="REF",
-        default=None,
-        help="Surface CPR reference: airport ICAO code (e.g. LFBO) or 'lat,lon'.",
-    )
-
-
-def _add_live_parser(
-    subparsers: argparse._SubParsersAction,  # type: ignore[type-arg]
-) -> None:
-    live_p = subparsers.add_parser(
-        "live",
-        help="Stream decode from a network TCP source.",
-        description=(
-            "Connect to a dump1090-style TCP feed, parse Mode-S Beast "
-            "binary frames, and emit decoded JSON lines to stdout or a "
-            "rich-based live aircraft table."
-        ),
-        epilog=(
-            "Examples:\n"
-            "  modes live --network localhost:10006\n"
-            "  modes live --network host:10006 --dump-to flight.jsonl\n"
-            "  modes live --network host:10006 --tui  (requires pyModeS[tui])\n"
-            "  modes live --network host:10006 --quiet --dump-to flight.jsonl\n"
-        ),
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-    )
-
-    live_p.add_argument(
-        "--network",
-        metavar="HOST:PORT",
-        required=True,
-        help="TCP endpoint of the Mode-S feed, in host:port form.",
-    )
-    live_p.add_argument(
-        "--surface-ref",
-        metavar="REF",
-        default=None,
-        help="Surface CPR reference: airport ICAO code or 'lat,lon'.",
-    )
-    live_p.add_argument(
-        "--full-dict",
-        action="store_true",
-        help="Emit every key in the canonical schema (missing = null).",
-    )
-    live_p.add_argument(
-        "--include-meteo",
-        action="store_true",
-        help="Include heuristic Comm-B BDS 4,4/4,5 meteorological inference.",
-    )
-    live_p.add_argument(
-        "--dump-to",
-        metavar="FILE",
-        default=None,
-        help="Tee JSON lines to a file in addition to stdout.",
-    )
-    live_p.add_argument(
-        "--tui",
-        action="store_true",
-        help="Interactive rich-based aircraft table (requires pyModeS[tui]).",
-    )
-    live_p.add_argument(
-        "--quiet",
-        action="store_true",
-        help="Suppress stdout output (use with --dump-to).",
-    )
-
-
-def validate_args(args: argparse.Namespace, parser: argparse.ArgumentParser) -> None:
-    """Post-parse validation for cross-flag constraints.
-
-    argparse's built-in ``add_mutually_exclusive_group`` only handles
-    simple "at most one of these" rules. For the cross-flag checks
-    below (e.g. ``--reference`` forbidden with ``--file``) we do a
-    manual validation pass AFTER parsing succeeds.
-
-    Calls ``parser.error(msg)`` â€” which prints the message to stderr
-    and exits 2 â€” on the first violation.
-    """
-    if args.command == "decode":
-        try:
-            parse_surface_ref(args.surface_ref)
-        except ValueError as error:
-            parser.error(str(error))
-        if args.file is not None and args.reference is not None:
-            parser.error(
-                "--reference is only valid with a single positional MESSAGE "
-                "(use PipeDecoder's CPR pair matching for batch/file mode)."
-            )
-        # Inline batch (comma-separated MESSAGE) has the same "multiple
-        # aircraft, no single reference" constraint as --file mode.
-        if (
-            args.message is not None
-            and "," in args.message
-            and args.reference is not None
-        ):
-            parser.error(
-                "--reference is only valid with a single positional MESSAGE "
-                "(comma-separated batch uses PipeDecoder's CPR pair matching)."
-            )
-
-    if args.command == "live":
-        try:
-            parse_network(args.network)
-            parse_surface_ref(args.surface_ref)
-        except ValueError as error:
-            parser.error(str(error))
-        if args.tui and args.dump_to is not None:
-            parser.error(
-                "--tui and --dump-to are mutually exclusive: the TUI takes "
-                "over the terminal and cannot tee to a file."
-            )
-        if args.tui and args.quiet:
-            parser.error(
-                "--tui and --quiet are mutually exclusive: the TUI owns "
-                "stdout, there is nothing to suppress."
-            )
+uçÈZ[Ü\œÙ\Š
+HOˆ\™Ü\œÙK\™İ[Y[\œÙ\‚ˆˆˆZ[HÜ[]™[[Ù\Ø\™İ[Y[\œÙ\ˆÚ]›İİX˜ÛÛ[X[™Ëˆˆˆ‚ˆ\œÙ\ˆH\™Ü\œÙK\™İ[Y[\œÙ\Šˆ›ÙÏH›[Ù\È‹ˆ\ØÜš\[ÛJˆQËPˆXÛÙ\ˆUHÛÛ[X[™[[™HÛÛˆ\ÙH[Ù\ÈXÛÙHQTÔĞQÑX›ÜˆÛ™K\Úİ‚ˆ™XÛÙ[™ÈÜˆ[Ù\È]™HK[™]ÛÜšÈÔÕ”Ô•›Üˆİ™X[Z[™Ëˆ‚ˆ
+Kˆ
+BˆİXœ\œÙ\œÈH\œÙ\‹˜YÜİXœ\œÙ\œÊ\İH˜ÛÛ[X[™‹Y]]˜\H”ÕPÓÓSPS‘ŠB‚ˆØYÙXÛÙWÜ\œÙ\ŠİXœ\œÙ\œÊBˆØYÛ]™WÜ\œÙ\ŠİXœ\œÙ\œÊB‚ˆ™]\›ˆ\œÙ\‚‚‚™YˆØYÙXÛÙWÜ\œÙ\ŠˆİXœ\œÙ\œÎˆ\™Ü\œÙK—ÔİX”\œÙ\œĞXİ[Û‹È\NˆYÛ›Ü™Vİ\KX\™×BŠHOˆ›Û™N‚ˆXÛÙWÜHİXœ\œÙ\œË˜YÜ\œÙ\Šˆ™XÛÙH‹ˆ[H‘XÛÙHHÚ[™ÛH^Y\ÜØYÙHÜˆHš[HÙˆ^Y\ÜØYÙ\Ëˆ‹ˆ\ØÜš\[ÛJˆ‘XÛÙHÛ™H[ÙKTËĞQËPˆ^Y\ÜØYÙH[™š[H™\İ[\È”ÓÓ‹‚ˆ›ÜˆXÛÙHHš[HÙˆ^Y\ÜØYÙ\È
+Û™H\ˆ[™JH\È”ÓÓˆ[™\Ëˆ‚ˆ
+Kˆ\[ÙÏJˆ‘^[\\Î—ˆ‚ˆˆ[Ù\ÈXÛÙHLŒMPMÎŒŒPM‘Wˆ‚ˆˆ[Ù\ÈXÛÙHNNÎLLÍÍLMÑQ‘LÍMÈK\™Y™\™[˜ÙHKŒ‹Œˆ‚ˆˆ[Ù\ÈXÛÙHLŒMPMÎŒŒPM‘HKXÛÛ\XİœH—ˆ‚ˆˆ[Ù\ÈXÛÙHKYš[HØ\\™\ËÛ˜›Ë˜ÜİˆK\İ\™˜XÙK\™Yˆ“×ˆ‚ˆˆ[Ù\ÈXÛÙHKYš[HHKXÛÛ\XİØ\\™K›Ù×ˆ‚ˆ
+Kˆ›Ü›X]\—ØÛ\ÜÏX\™Ü\œÙK”˜]Ñ\ØÜš\[Û’[›Ü›X]\‹ˆ
+B‚ˆÈÜÚ][Û˜[QTÔĞQÑHÔˆKYš[HU
+]›İ›İ
+Bˆ[œ]ÙÜ›İ\HXÛÙWÜ˜YÛ]]X[WÙ^Û\Ú]™WÙÜ›İ\
+™\]Z\™YUYJBˆ[œ]ÙÜ›İ\˜YØ\™İ[Y[
+ˆ›Y\ÜØYÙH‹ˆ˜\™ÜÏHÈ‹ˆY˜][S›Û™Kˆ[H”Ú[™ÛH^Y\ÜØYÙHÈXÛÙH
+MÜˆ^Ú\œÊKˆ‹ˆ
+Bˆ[œ]ÙÜ›İ\˜YØ\™İ[Y[
+ˆ‹KYš[H‹ˆY]]˜\H”U‹ˆY˜][S›Û™Kˆ[H”™XY^Y\ÜØYÙ\Èœ›ÛHHš[H
+Û™H\ˆ[™HÜˆ	İ[Y\İ[\^	ÈÔÕŠKˆ‚ˆ•\ÙH	ËIÈ›Üˆİ[‹ˆ‹ˆ
+B‚ˆXÛÙWÜ˜YØ\™İ[Y[
+ˆ‹KXÛÛ\Xİ‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H‘[Z]Û™K[[™H”ÓÓˆ[œİXYÙˆ™]K\š[Y
+Y˜][ˆ™]JKˆ‹ˆ
+BˆXÛÙWÜ˜YØ\™İ[Y[
+ˆ‹KY[YXİ‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H”Ü[]H]™\HÙ^H[ˆHØ[›ÛšXØ[ØÚ[XH
+Z\ÜÚ[™ÈH[
+Kˆ‹ˆ
+BˆXÛÙWÜ˜YØ\™İ[Y[
+ˆ‹K]\[šÈ‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H‘XÛÙHÜ›İ[™]ËXZ\ˆ[ÙKTÈ[\œ›ÙØ][ÛœÈ
+QŠH[œİXYÙˆ™\Y\Ëˆ‹ˆ
+BˆXÛÙWÜ˜YØ\™İ[Y[
+ˆ‹KZ[˜ÛYK[Y][È‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H’[˜ÛYH]\š\İXÈÛÛ[KPˆ‘ÈÍHY][Ü›ÛÙÚXØ[[™™\™[˜ÙKˆ‹ˆ
+BˆXÛÙWÜ˜YØ\™İ[Y[
+ˆ‹K\™Y™\™[˜ÙH‹ˆ˜\™ÜÏL‹ˆ\OY›Ø]ˆY]]˜\J“U‹“ÓˆŠKˆY˜][S›Û™Kˆ[HZ\˜›Ü›™HÔˆ™Y™\™[˜ÙH
+]ÛŠKˆÛ›H˜[YÚ]HÚ[™ÛH‚ˆœÜÚ][Û˜[QTÔĞQÑH8 %›İÚ]KYš[Kˆ‹ˆ
+BˆXÛÙWÜ˜YØ\™İ[Y[
+ˆ‹K\İ\™˜XÙK\™Yˆ‹ˆY]]˜\H”‘Qˆ‹ˆY˜][S›Û™Kˆ[H”İ\™˜XÙHÔˆ™Y™\™[˜ÙNˆZ\œÜPĞSÈÛÙH
+K™Ëˆ“ÊHÜˆ	Û]Û‰Ëˆ‹ˆ
+B‚‚™YˆØYÛ]™WÜ\œÙ\ŠˆİXœ\œÙ\œÎˆ\™Ü\œÙK—ÔİX”\œÙ\œĞXİ[Û‹È\NˆYÛ›Ü™Vİ\KX\™×BŠHOˆ›Û™N‚ˆ]™WÜHİXœ\œÙ\œË˜YÜ\œÙ\Šˆ›]™H‹ˆ[H”İ™X[HXÛÙHœ›ÛHH™]ÛÜšÈÔÛİ\˜ÙKˆ‹ˆ\ØÜš\[ÛJˆÛÛ›™XİÈH[\LL\İ[HÔ™YY\œÙH[ÙKTÈ™X\İ‚ˆ˜š[˜\Hœ˜[Y\Ë[™[Z]XÛÙY”ÓÓˆ[™\ÈÈİİ]ÜˆH‚ˆœšXÚX˜\ÙY]™HZ\˜Ü˜YX›Kˆ‚ˆ
+Kˆ\[ÙÏJˆ‘^[\\Î—ˆ‚ˆˆ[Ù\È]™HK[™]ÛÜšÈØØ[ÜİŒL—ˆ‚ˆˆ[Ù\È]™HK[™]ÛÜšÈÜİŒLˆKY[\]È›YÚšœÛÛ›ˆ‚ˆˆ[Ù\È]™HK[™]ÛÜšÈÜİŒLˆK]ZH
+™\]Z\™\ÈS[ÙTÖİZWJWˆ‚ˆˆ[Ù\È]™HK[™]ÛÜšÈÜİŒLˆK\]ZY]KY[\]È›YÚšœÛÛ›ˆ‚ˆ
+Kˆ›Ü›X]\—ØÛ\ÜÏX\™Ü\œÙK”˜]Ñ\ØÜš\[Û’[›Ü›X]\‹ˆ
+B‚ˆ]™WÜ˜YØ\™İ[Y[
+ˆ‹K[™]ÛÜšÈ‹ˆY]]˜\H’ÔÕ”Ô•‹ˆ™\]Z\™YUYKˆ[H•Ô[™Ú[ÙˆH[ÙKTÈ™YY[ˆÜİœÜ›Ü›Kˆ‹ˆ
+Bˆ]™WÜ˜YØ\™İ[Y[
+ˆ‹K\İ\™˜XÙK\™Yˆ‹ˆY]]˜\H”‘Qˆ‹ˆY˜][S›Û™Kˆ[H”İ\™˜XÙHÔˆ™Y™\™[˜ÙNˆZ\œÜPĞSÈÛÙHÜˆ	Û]Û‰Ëˆ‹ˆ
+Bˆ]™WÜ˜YØ\™İ[Y[
+ˆ‹KY[YXİ‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H‘[Z]]™\HÙ^H[ˆHØ[›ÛšXØ[ØÚ[XH
+Z\ÜÚ[™ÈH[
+Kˆ‹ˆ
+Bˆ]™WÜ˜YØ\™İ[Y[
+ˆ‹KZ[˜ÛYK[Y][È‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H’[˜ÛYH]\š\İXÈÛÛ[KPˆ‘ÈÍHY][Ü›ÛÙÚXØ[[™™\™[˜ÙKˆ‹ˆ
+Bˆ]™WÜ˜YØ\™İ[Y[
+ˆ‹KY[\]È‹ˆY]]˜\H‘’SH‹ˆY˜][S›Û™Kˆ[H•YH”ÓÓˆ[™\ÈÈHš[H[ˆY][ÛˆÈİİ]ˆ‹ˆ
+Bˆ]™WÜ˜YØ\™İ[Y[
+ˆ‹K]ZH‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H’[\˜Xİ]™HšXÚX˜\ÙYZ\˜Ü˜YX›H
+™\]Z\™\ÈS[ÙTÖİZWJKˆ‹ˆ
+Bˆ]™WÜ˜YØ\™İ[Y[
+ˆ‹K\]ZY]‹ˆXİ[ÛHœİÜ™WİYH‹ˆ[H”İ\™\ÜÈİİ]İ]]
+\ÙHÚ]KY[\]ÊKˆ‹ˆ
+B‚‚™Yˆ˜[Y]WØ\™ÜÊ\™ÜÎˆ\™Ü\œÙK“˜[Y\ÜXÙK\œÙ\ˆ\™Ü\œÙK\™İ[Y[\œÙ\ŠHOˆ›Û™N‚ˆˆˆ”Üİ\\œÙH˜[Y][Ûˆ›ÜˆÜ›ÜÜËY›YÈÛÛœİ˜Z[Ë‚‚ˆ\™Ü\œÙIÜÈZ[Z[ˆYÛ]]X[WÙ^Û\Ú]™WÙÜ›İ\Û›H[™\ÂˆÚ[\H˜][ÜİÛ™HÙˆ\ÙHˆ[\Ëˆ›ÜˆHÜ›ÜÜËY›YÈÚXÚÜÂˆ™[İÈ
+K™ËˆK\™Y™\™[˜ÙX›Ü˜šY[ˆÚ]KYš[X
+HÙHÈBˆX[X[˜[Y][Ûˆ\ÜÈQ•Tˆ\œÚ[™ÈİXØÙYYË‚‚ˆØ[È\œÙ\‹™\œ›ÜŠ\ÙÊX8 %ÚXÚš[ÈHY\ÜØYÙHÈİ\œ‚ˆ[™^]Èˆ8 %ÛˆHš\œİš[Û][Û‹‚ˆˆˆ‚ˆYˆ\™ÜË˜ÛÛ[X[™OH™XÛÙH‚ˆN‚ˆ\œÙWÜİ\™˜XÙWÜ™YŠ\™ÜËœİ\™˜XÙWÜ™YŠBˆ^Ù\˜[YQ\œ›Üˆ\È\œ›Ü‚ˆ\œÙ\‹™\œ›ÜŠİŠ\œ›ÜŠJBˆYˆ\™ÜË™š[H\È›İ›Û™H[™\™ÜËœ™Y™\™[˜ÙH\È›İ›Û™N‚ˆ\œÙ\‹™\œ›ÜŠˆ‹K\™Y™\™[˜ÙH\ÈÛ›H˜[YÚ]HÚ[™ÛHÜÚ][Û˜[QTÔĞQÑH‚ˆŠ\ÙH\QXÛÙ\‰ÜÈÔˆZ\ˆX]Ú[™È›Üˆ˜]ÚÙš[H[ÙJKˆ‚ˆ
+BˆÈ[›[™H˜]Ú
+ÛÛ[XK\Ù\\˜]YQTÔĞQÑJH\ÈHØ[YH›][\BˆÈZ\˜Ü˜Y›ÈÚ[™ÛH™Y™\™[˜ÙHˆÛÛœİ˜Z[\ÈKYš[H[ÙK‚ˆYˆ
+ˆ\™ÜË›Y\ÜØYÙH\È›İ›Û™Bˆ[™‹ˆ[ˆ\™ÜË›Y\ÜØYÙBˆ[™\™ÜËœ™Y™\™[˜ÙH\È›İ›Û™Bˆ
+N‚ˆ\œÙ\‹™\œ›ÜŠˆ‹K\™Y™\™[˜ÙH\ÈÛ›H˜[YÚ]HÚ[™ÛHÜÚ][Û˜[QTÔĞQÑH‚ˆŠÛÛ[XK\Ù\\˜]Y˜]Ú\Ù\È\QXÛÙ\‰ÜÈÔˆZ\ˆX]Ú[™ÊKˆ‚ˆ
+B‚ˆYˆ\™ÜË˜ÛÛ[X[™OH›]™H‚ˆN‚ˆ\œÙWÛ™]ÛÜšÊ\™ÜË›™]ÛÜšÊBˆ\œÙWÜİ\™˜XÙWÜ™YŠ\™ÜËœİ\™˜XÙWÜ™YŠBˆ^Ù\˜[YQ\œ›Üˆ\È\œ›Ü‚ˆ\œÙ\‹™\œ›ÜŠİŠ\œ›ÜŠJBˆYˆ\™ÜËZH[™\™ÜË™[\İÈ\È›İ›Û™N‚ˆ\œÙ\‹™\œ›ÜŠˆ‹K]ZH[™KY[\]È\™H]]X[H^Û\Ú]™NˆHRHZÙ\È‚ˆ›İ™\ˆH\›Z[˜[[™Ø[››İYHÈHš[Kˆ‚ˆ
+BˆYˆ\™ÜËZH[™\™ÜËœ]ZY]‚ˆ\œÙ\‹™\œ›ÜŠˆ‹K]ZH[™K\]ZY]\™H]]X[H^Û\Ú]™NˆHRHİÛœÈ‚ˆœİİ]\™H\È›İ[™ÈÈİ\™\ÜËˆ‚ˆ
+B
