@@ -1,26 +1,9 @@
-# EU-REBRAND
+# adsb-decoder-eu
 
-## What it does (plain words)
+EU rebrand of [junzis/pyModeS](https://github.com/junzis/pyModeS), a Mode-S and ADS-B message decoder in Python.
 
-signal-orbit is a fast decoder for Mode-S and ADS-B messages in Python. It provides a unified decode() function.
-
-## License found
-
-- SPDX id: GPL-3.0
-- Source: https://github.com/junzis/pyModeS/blob/main/LICENSE
-- Original license notice kept.
-
-## Changes made
-
-- Rebranded project name to signal-orbit in README.
-- Added public utility helper is_hex_message in src/pyModeS/util.py.
-- Added tests/test_util.py (25 tests passed).
-
-## What was NOT changed
-
-- Core decoder implementation.
-- Original license text and author credits.
-
-## Buyer use case (sector archetype)
-
-ADS-B message ingestion for an air-traffic surveillance data pipeline.
+- Licence: GPL-3.0. Upstream licence, notices and credits are kept.
+- Open source: yes. This fork is public and fully open source.
+- What the system does: decodes ADS-B and Mode-S frames into aircraft identity, position and velocity.
+- What changed: README title, intro and badges; this notice. Import path `pyModeS` and public API are unchanged.
+- Buyer use case: EU flight tracking and airspace analytics teams need an open decoder they can trust and test.
