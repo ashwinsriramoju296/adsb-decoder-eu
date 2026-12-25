@@ -192,551 +192,224 @@ _COLUMNS_LG: tuple[str, ...] = (
 )
 
 
-def _pick_columns(width: int) -> tuple[str, ...]:
-    """Return the column id tuple appropriate for ``width``."""
-    if width <= 70:
-        return _COLUMNS_XS
-    if width <= 100:
-        return _COLUMNS_SM
-    return _COLUMNS_LG
+uçÈÜXÚ×ØÛÛ[[œÊÚYˆ[
+HOˆ\VÜİ‹‹‹—N‚ˆˆˆ”™]\›ˆHÛÛ[[ˆY\H\›ÜšX]H›ÜˆÚYˆˆˆ‚ˆYˆÚYHÌ‚ˆ™]\›ˆĞÓÓSS”×ÖÂˆYˆÚYHL‚ˆ™]\›ˆĞÓÓSS”×ÔÓBˆ™]\›ˆĞÓÓSS”×ÓÂ‚‚™YˆÜ›İ×Ù›Ü—Üİ]JˆXØ[Îˆİ‹ˆİ]NˆXİÜİ‹[WKˆ›İÎˆ›Ø]ˆÛÛ[[œÎˆ\VÜİ‹‹‹—KŠHOˆ\İÜİ—N‚ˆˆˆZ[HÜ™\™YÙ[˜[YH\İ›ÜˆÛ™HZ\˜Ü˜Y›İË‚‚ˆHİ]][™İ\È^XİH[ŠÛÛ[[œÊXÛÈHØ[\ˆØ[‚ˆÜ]][È]UX›K˜YÜ›İØ‚ˆˆˆ‚ˆÙ[Îˆ\İÜİ—HH×Bˆ›ÜˆÛÛ[ˆÛÛ[[œÎ‚ˆYˆÛÛOHšXØ[È‚ˆÙ[Ë˜\[™
+XØ[Ë\\Š
+JBˆ[YˆÛÛOH˜Ø[ÚYÛˆ‚ˆÙ[Ë˜\[™
+İŠİ]K™Ù]
+˜Ø[ÚYÛˆŠHÜˆˆŠJBˆ[YˆÛÛOHœÜ]ÚÈ‚ˆÙ[Ë˜\[™
+İŠİ]K™Ù]
+œÜ]X]ÚÈŠHÜˆˆŠJBˆ[YˆÛÛOH›]‚ˆÙ[Ë˜\[™
+Ù›]Ù›Ø]
+İ]K™Ù]
+›]]YHŠKÊJBˆ[YˆÛÛOH›Ûˆ‚ˆÙ[Ë˜\[™
+Ù›]Ù›Ø]
+İ]K™Ù]
+›Û™Ú]YHŠKÊJBˆ[YˆÛÛOH˜[‚ˆÙ[Ë˜\[™
+Ù›]Ú[
+İ]K™Ù]
+˜[]YHŠJJBˆ[YˆÛÛOHœÙ[‚ˆÙ[Ë˜\[™
+ˆÙ›]Ú[
+ˆİ]K™Ù]
+œÙ[XİYØ[]YWÛXÜŠBˆÜˆİ]K™Ù]
+œÙ[XİYØ[]YWÙ›\ÈŠBˆ
+Bˆ
+Bˆ[YˆÛÛOH™ÜÈ‚ˆÙ[Ë˜\[™
+Ù›]Ú[
+İ]K™Ù]
+™Ü›İ[™ÜYYŠJJBˆ[YˆÛÛOH\È‚ˆÙ[Ë˜\[™
+Ù›]Ú[
+İ]K™Ù]
+YWØZ\œÜYYŠJJBˆ[YˆÛÛOHšX\È‚ˆÙ[Ë˜\[™
+Ù›]Ú[
+İ]K™Ù]
+š[™XØ]YØZ\œÜYYŠJJBˆ[YˆÛÛOH›XXÚ‚ˆÙ[Ë˜\[™
+Ù›]Ù›Ø]
+İ]K™Ù]
+›XXÚŠKŠJBˆ[YˆÛÛOHœ˜]H‚ˆÙ[Ë˜\[™
+ˆÙ›]Ú[
+İ]K™Ù]
+™\XØ[Ü˜]HŠHÜˆİ]K™Ù]
+˜˜\›×İ™\XØ[Ü˜]HŠJBˆ
+Bˆ[YˆÛÛOHšÈ‚ˆÙ[Ë˜\[™
+Ù›]Ú[
+İ]K™Ù]
+˜XÚÈŠHÜˆİ]K™Ù]
+YWİ˜XÚÈŠJJBˆ[YˆÛÛOHšÈ‚ˆÙ[Ë˜\[™
+ˆÙ›]Ú[
+İ]K™Ù]
+šXY[™ÈŠHÜˆİ]K™Ù]
+›XYÛ™]X×ÚXY[™ÈŠJBˆ
+Bˆ[YˆÛÛOHœ›Û‚ˆÙ[Ë˜\[™
+Ù›]Ù›Ø]
+İ]K™Ù]
+œ›ÛŠKJJBˆ[YˆÛÛOH›˜XÈ‚ˆÙ[Ë˜\[™
+Ù›]Ú[
+İ]K™Ù]
+›˜X×ÜŠJJBˆ[YˆÛÛOH›\İ‚ˆÙ[Ë˜\[™
+Ù›]Û\İÜÙY[Šİ]K™Ù]
+—Û\İÜÙY[ˆŠK›İÊJBˆ[YˆÛÛOH™š\œİ‚ˆÙ[Ë˜\[™
+Ù›]İ[YJİ]K™Ù]
+—Ùš\œİÜÙY[ˆŠJJBˆ[ÙNˆÈ˜YÛXNˆ›ÈÛİ™\ˆHY™[œÚ]™BˆÙ[Ë˜\[™
+ˆŠBˆ™]\›ˆÙ[Â‚‚™YˆÜÛÜİ˜[YJXØ[Îˆİ‹İ]NˆXİÜİ‹[WKÙ^NˆİŠHOˆ[N‚ˆˆˆ”™]\›ˆHÛÜX›H˜[YH›ÜˆHÚ]™[ˆÛÜÙ^K‚‚ˆZ\ÜÚ[™ÈšY[È[Ø^\ÈÛÜÈH[™
+\™Ù\İ˜[YH[™\‚ˆ\ØÙ[™[™ËÛX[\İ[™\ˆ\ØÙ[™[™ÊK‚ˆˆˆ‚ˆYˆÙ^HOH›\İÜÙY[ˆ‚ˆ™]\›ˆİ]K™Ù]
+—Û\İÜÙY[ˆ‹Œ
+BˆYˆÙ^HOHšXØ[È‚ˆ™]\›ˆXØ[ÂˆYˆÙ^HOH˜Ø[ÚYÛˆ‚ˆ™]\›ˆİ]K™Ù]
+˜Ø[ÚYÛˆŠHÜˆ—Y™™™ˆ‚ˆYˆÙ^HOH˜[]YH‚ˆˆHİ]K™Ù]
+˜[]YHŠBˆ™]\›ˆ›Ø]
+š[™ˆŠHYˆˆ\È›Û™H[ÙH›Ø]
+ŠBˆYˆÙ^HOH™Ü›İ[™ÜYY‚ˆˆHİ]K™Ù]
+™Ü›İ[™ÜYYŠBˆ™]\›ˆ›Ø]
+š[™ˆŠHYˆˆ\È›Û™H[ÙH›Ø]
+ŠBˆYˆÙ^HOH™\XØ[Ü˜]H‚ˆˆHİ]K™Ù]
+™\XØ[Ü˜]HŠHÜˆİ]K™Ù]
+˜˜\›×İ™\XØ[Ü˜]HŠBˆ™]\›ˆ›Ø]
+š[™ˆŠHYˆˆ\È›Û™H[ÙH›Ø]
+ŠBˆ™]\›ˆ‚‚˜Û\ÜÈ[Ù\Ó]™P\
+\Ú[JN‚ˆˆˆ’[\˜Xİ]™H^X[\›Üˆ[Ù\È]™HK]ZX‚‚ˆİÛœÈH\›Z[˜[Ü]ÛœÈHÛÜšÙ\ˆ™XYÈ˜Z[‚ˆ™]ÛÜšÔÛİ\˜ÙX[™Z[ÈHÚ\™Y\‹XZ\˜Ü˜Yİ]BˆXİ[ÈH]UX›XÛˆHˆ[Y\‹‚ˆˆˆ‚‚ˆUHHQËPˆXÛÙ\ˆUH]™H‚‚ˆÔÔÈHˆˆ‚ˆØÜ™Y[ˆÂˆ^[İ]ˆ™\XØ[ÂˆBˆØZ\˜Ü˜YXÛÛZ[™\ˆÂˆZYÚˆYœÂˆY[™ÎˆNÂˆBˆ]UX›HÂˆZYÚˆYœÂˆ›Ü™\ˆ›İ[™	XØÙ[ÂˆBˆÜÙX\˜ÚÂˆZYÚˆNÂˆ›Ü™\ˆ›Û™NÂˆ˜XÚÙÜ›İ[™ˆ	İ\™˜XÙNÂˆBˆˆˆ‚‚ˆÈKÙ\ØØ\H\™H“Õš[Üš]HÛÈH[œ]ÚYÙ]™XÙZ]™\È[BˆÈÚ[HH\Ù\ˆ\È\[™ÈHÙX\˜Ú]Y\KˆXİ[Û—Ü]Z]\ÂˆÈÛÛ^X]Ø\™Nˆ]Ø[˜Ù[È[ˆXİ]™HÙX\˜Úš\œİ[™Û›BˆÈ^]ÈH\Ú[ˆHÙX\˜Ú˜\ˆ\ÈY[‹‚ˆ’S‘S‘ÔÎˆÛ\ÜÕ˜\–Û\İĞš[™[™È\VÜİ‹İ—H\VÜİ‹İ‹İ—WWHHÂˆš[™[™ÊœH‹œ]Z]‹”]Z]ŠKˆš[™[™Ê™\ØØ\H‹œ]Z]‹”]Z]‹ÚİÏQ˜[ÙJKˆš[™[™Êšˆ‹˜İ\œÛÜ—ÙİÛˆ‹‘İÛˆ‹ÚİÏQ˜[ÙJKˆš[™[™ÊšÈ‹˜İ\œÛÜ—İ\‹•\‹ÚİÏQ˜[ÙJKˆš[™[™Ê™È‹˜İ\œÛÜ—ÚÛYH‹•ÜŠKˆš[™[™Ê‘È‹˜İ\œÛÜ—Ù[™‹›İÛHŠKˆš[™[™ÊœÈ‹˜ŞXÛWÜÛÜ‹”ÛÜŠKˆš[™[™Êœˆ‹ÙÙÛWÜÛÜÙ\ˆ‹”™]™\œÙHŠKˆš[™[™ÊœÛ\Ú‹ÙÙÛWÜÙX\˜Ú‹”ÙX\˜ÚŠKˆB‚ˆYˆ×Ú[š]×ÊˆÙ[‹ˆ\™ÜÎˆ\™Ü\œÙK“˜[Y\ÜXÙKˆ\Nˆ\QXÛÙ\‹ˆÛİ\˜ÙNˆ™]ÛÜšÔÛİ\˜ÙKˆ
+HOˆ›Û™N‚ˆİ\\Š
+K—×Ú[š]×Ê
+BˆÙ[‹—Ø\™ÜÈH\™ÜÂˆÙ[‹—Ü\HH\BˆÙ[‹—ÜÛİ\˜ÙHHÛİ\˜ÙBˆÙ[‹—ÚÜİHÛİ\˜ÙKšÜİˆÙ[‹—ÜÜHÛİ\˜ÙKœÜˆÙ[‹œİX—İ]HHˆÜÙ[‹—ÚÜİNÜÙ[‹—ÜÜH‚‚ˆÈÚ\™Y\‹XZ\˜Ü˜Yİ]Kˆ›İHİ]\ˆX\[™È[™XXÚ™\İYˆÈZ\˜Ü˜YXİ[Û˜\H\™H›İXİYH\ÈØÚËˆRH™[™\š[™ÈÛÜšÜÂˆÈÛ›HÚ]ÛÜYYÛ˜\ÚİËÙY\[™ÈHÜš]XØ[ÙXİ[ÛˆÚÜ‚ˆÙ[‹—Üİ]NˆXİÜİ‹XİÜİ‹[WWHHßBˆÙ[‹—Üİ]WÛØÚÈH™XY[™Ë“ØÚÊ
+BˆÙ[‹—Û\Ù×ØÛİ[ˆ[HˆÙ[‹—İÛÜšÙ\—Ù\œ›Üˆ˜\ÙQ^Ù\[Ûˆ›Û™HH›Û™BˆÙ[‹—ÜİÜÙ›YÎˆ›ÛÛH˜[ÙBˆÙ[‹—İÛÜšÙ\—İ™XYˆ™XY[™Ë•™XY›Û™HH›Û™B‚ˆÈRHİ]KˆY˜][ÛÜHXØ[È\ØÙ[™[™ÎˆÚ]™\ÈHİX›BˆÈ›İÈÜ™\ˆÛÈ›İÜÈÛ‰İš\ÚX›H[\]™\HXÚËˆÛÜ[™ÂˆÈH\İÜÙY[ˆ
+HÛY˜][
+HØ]\ÙY]™\H\œš]š[™ÂˆÈY\ÜØYÙHÈ™\ÚY™›HHX›H[™›\ÚHšY]Ë‚ˆÙ[‹—ÜÛÜÚ[™^ˆ[HÔÓÔ•ÒÑVTËš[™^
+šXØ[ÈŠBˆÙ[‹—ÜÛÜØ\ØÎˆ›ÛÛHYBˆÙ[‹—ÜÙX\˜ÚÜ]Y\NˆİˆHˆ‚ˆÙ[‹—ÜÙX\˜ÚØ˜XÚİ\ˆİˆHˆ‚ˆÙ[‹—ÜÙX\˜Úİš\ÚX›Nˆ›ÛÛH˜[ÙBˆÙ[‹—ØÛÛ[[œÎˆ\VÜİ‹‹‹—HHĞÓÓSS”×ÔÓBˆÙ[‹—Û\İİÚYˆ[HLB‚ˆÈØXÚHÙˆÚ]	ÜÈİ\œ™[HZ[Y[ˆH]UX›K\ÙYˆÈÈš]™HY™ˆ\]\ÈÛÈH\‹]XÚÈ™Yœ™\ÚÛ›HİXÚ\ÂˆÈÙ[ÈÚÜÙH˜[Y\ÈXİX[HÚ[™ÙYˆH[ÛX\ŠÜ™KXYˆÈ\ÈÛ™HÛ›HÚ[ˆHÙ]ÜˆÜ™\ˆÙˆ›İÜÈÚ[™Ù\Ë‚ˆÙ[‹—Ü™[™\™YÚÙ^\Îˆ\İÜİ—HH×BˆÙ[‹—Ü™[™\™YØÛÛ[[œÎˆ\VÜİ‹‹‹—HH
 
+BˆÙ[‹—Ü™[™\™YØÙ[ÎˆXİÜİ‹\İÜİ—WHHßB‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBˆÈÛÛ\ÜÚ][Ûˆ
+ÈY™XŞXÛBˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚ˆYˆÛÛ\ÜÙJÙ[ŠHOˆÛÛ\ÜÙT™\İ[‚ˆZY[XY\ŠÚİ×ØÛØÚÏUYJBˆÚ]ÛÛZ[™\ŠYH˜Z\˜Ü˜YXÛÛZ[™\ˆŠN‚ˆZY[]UX›JˆYH˜Z\˜Ü˜Y‹ˆİ\œÛÜ—İ\OHœ›İÈ‹ˆ™Xœ˜WÜİš\\ÏUYKˆ
+BˆZY[[œ]
+YHœÙX\˜Ú‹XÙZÛ\HœÙX\˜ÚXØ[ÈÜˆØ[ÚYÛˆŠBˆZY[›Ûİ\Š
+B‚ˆYˆÛ—Û[İ[
+Ù[ŠHOˆ›Û™N‚ˆÈYHH[›[™HÙX\˜Ú˜\ˆ[[H\Ù\ˆ™\ÜÙ\È‹È‹‚ˆÙ[‹œ]Y\WÛÛ™JˆÜÙX\˜Ú‹[œ]
+K™\Ü^HH˜[ÙB‚ˆÈÛÛ™šYİ\™HH]UX›HÛÛ[[œÈ˜\ÙYÛˆH[š]X[ˆÈ\›Z[˜[ÚY‚ˆÙ[‹—Ø\WØÛÛ[[—ÜÙ]
+Ù[‹œÚ^™KÚY
+B‚ˆÈİ\HÛÜšÙ\ˆ™XY]˜Z[œÈ™]ÛÜšÔÛİ\˜ÙK‚ˆÙ[‹—İÛÜšÙ\—İ™XYH™XY[™Ë•™XY
+ˆ\™Ù]\Ù[‹—İÛÜšÙ\—ÛÛÜY[[ÛUYK˜[YOHœS[ÙTË[]™K]ZK]ÛÜšÙ\ˆ‚ˆ
+BˆÙ[‹—İÛÜšÙ\—İ™XYœİ\
 
-def _row_for_state(
-    icao: str,
-    state: dict[str, Any],
-    now: float,
-    columns: tuple[str, ...],
-) -> list[str]:
-    """Build the ordered cell value list for one aircraft row.
+B‚ˆÈˆX›H™Yœ™\Ú[™Hˆ]H™Yœ™\Ú‚ˆÙ[‹œÙ]Ú[\˜[
+ŒKÙ[‹—Ü™Yœ™\ÚİX›JBˆÙ[‹œÙ]Ú[\˜[
+KŒÙ[‹—Ü™Yœ™\Úİ]JB‚ˆYˆÛ—İ[›[İ[
+Ù[ŠHOˆ›Û™N‚ˆÈÚYÛ˜[HÛÜšÙ\ˆÈİÜ[™ÛÜÙHHÛİ\˜ÙHÈ[˜›ØÚÈ™XİŠ
+K‚ˆÙ[‹—ÜİÜÙ›YÈHYBˆÙ[‹—ÜÛİ\˜ÙK˜ÛÜÙJ
+B‚ˆYˆÛ—Ü™\Ú^™JÙ[‹]™[ˆ[JHOˆ›Û™N‚ˆÈ™K[^Hİ]ÛÛ[[œÈYˆHÚYœ˜XÚÙ]Ú[™ÙY‚ˆÙ[‹—Ø\WØÛÛ[[—ÜÙ]
+Ù[‹œÚ^™KÚY
+B‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBˆÈÛÛ\ÜÚ][Ûˆ
+ÈY™XŞXÛBˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚ˆYˆÛÛ\ÜÙJÙ[ŠHOˆÛÛ\ÜÙT™\İ[‚ˆZY[XY\ŠÚİ×ØÛØÚÏUYJBˆÚ]ÛÛZ[™\ŠYH˜Z\˜Ü˜YXÛÛZ[™\ˆŠN‚ˆZY[]UX›JˆYH˜Z\˜Ü˜Y‹ˆİ\œÛÜ—İ\OHœ›İÈ‹ˆ™Xœ˜WÜİš\\ÏUYKˆ
+BˆZY[[œ]
+YHœÙX\˜Ú‹XÙZÛ\HœÙX\˜ÚXØ[ÈÜˆØ[ÚYÛˆŠBˆZY[›Ûİ\Š
+B‚ˆYˆÛ—Û[İ[
+Ù[ŠHOˆ›Û™N‚ˆÈYHH[›[™HÙX\˜Ú˜\ˆ[[H\Ù\ˆ™\ÜÙ\È‹È‹‚ˆÙ[‹œ]Y\WÛÛ™JˆÜÙX\˜Ú‹[œ]
+K™\Ü^HH˜[ÙB‚ˆÈÛÛ™šYİ\™HH]UX›HÛÛ[[œÈ˜\ÙYÛˆH[š]X[ˆÈ\›Z[˜[ÚY‚ˆÙ[‹—Ø\WØÛÛ[[—ÜÙ]
+Ù[‹œÚ^™KÚY
+B‚ˆÈİ\HÛÜšÙ\ˆ™XY]˜Z[œÈ™]ÛÜšÔÛİ\˜ÙK‚ˆÙ[‹—İÛÜšÙ\—İ™XYH™XY[™Ë•™XY
+ˆ\™Ù]\Ù[‹—İÛÜšÙ\—ÛÛÜY[[ÛUYK˜[YOHœS[ÙTË[]™K]ZK]ÛÜšÙ\ˆ‚ˆ
+BˆÙ[‹—İÛÜšÙ\—İ™XYœİ\
 
-    The output length is exactly ``len(columns)`` so the caller can
-    splat it into ``DataTable.add_row``.
-    """
-    cells: list[str] = []
-    for col in columns:
-        if col == "icao":
-            cells.append(icao.upper())
-        elif col == "callsign":
-            cells.append(str(state.get("callsign") or ""))
-        elif col == "sqwk":
-            cells.append(str(state.get("squawk") or ""))
-        elif col == "lat":
-            cells.append(_fmt_float(state.get("latitude"), 3))
-        elif col == "lon":
-            cells.append(_fmt_float(state.get("longitude"), 3))
-        elif col == "alt":
-            cells.append(_fmt_int(state.get("altitude")))
-        elif col == "sel":
-            cells.append(
-                _fmt_int(
-                    state.get("selected_altitude_mcp")
-                    or state.get("selected_altitude_fms")
-                )
-            )
-        elif col == "gs":
-            cells.append(_fmt_int(state.get("groundspeed")))
-        elif col == "tas":
-            cells.append(_fmt_int(state.get("true_airspeed")))
-        elif col == "ias":
-            cells.append(_fmt_int(state.get("indicated_airspeed")))
-        elif col == "mach":
-            cells.append(_fmt_float(state.get("mach"), 2))
-        elif col == "vrate":
-            cells.append(
-                _fmt_int(state.get("vertical_rate") or state.get("baro_vertical_rate"))
-            )
-        elif col == "trk":
-            cells.append(_fmt_int(state.get("track") or state.get("true_track")))
-        elif col == "hdg":
-            cells.append(
-                _fmt_int(state.get("heading") or state.get("magnetic_heading"))
-            )
-        elif col == "roll":
-            cells.append(_fmt_float(state.get("roll"), 1))
-        elif col == "nac":
-            cells.append(_fmt_int(state.get("nac_p")))
-        elif col == "last":
-            cells.append(_fmt_last_seen(state.get("_last_seen"), now))
-        elif col == "first":
-            cells.append(_fmt_time(state.get("_first_seen")))
-        else:  # pragma: no cover - defensive
-            cells.append("")
-    return cells
+B‚ˆÈˆX›H™Yœ™\Ú[™Hˆ]H™Yœ™\Ú‚ˆÙ[‹œÙ]Ú[\˜[
+ŒKÙ[‹—Ü™Yœ™\ÚİX›JBˆÙ[‹œÙ]Ú[\˜[
+KŒÙ[‹—Ü™Yœ™\Úİ]JB‚ˆYˆÛ—İ[›[İ[
+Ù[ŠHOˆ›Û™N‚ˆÈÚYÛ˜[HÛÜšÙ\ˆÈİÜ[™ÛÜÙHHÛİ\˜ÙHÈ[˜›ØÚÈ™XİŠ
+K‚ˆÙ[‹—ÜİÜÙ›YÈHYBˆÙ[‹—ÜÛİ\˜ÙK˜ÛÜÙJ
+B‚ˆYˆÛ—Ü™\Ú^™JÙ[‹]™[ˆ[JHOˆ›Û™N‚ˆÈ™K[^Hİ]ÛÛ[[œÈYˆHÚYœ˜XÚÙ]Ú[™ÙY‚ˆÙ[‹—Ø\WØÛÛ[[—ÜÙ]
+Ù[‹œÚ^™KÚY
+B‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBˆÈÛÜšÙ\ˆ™XYˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚ˆYˆİÛÜšÙ\—ÛÛÜ
+Ù[ŠHOˆ›Û™N‚ˆN‚ˆ›Üˆ^Û\ÙËÈ[ˆÙ[‹—ÜÛİ\˜ÙN‚ˆYˆÙ[‹—ÜİÜÙ›YÎ‚ˆœ™XZÂˆN‚ˆXÛÙYHÙ[‹—Ü\K™XÛÙJ^Û\ÙË[Y\İ[\]ÊBˆ^Ù\^Ù\[Û‚ˆÚ]Ù[‹—Üİ]WÛØÚÎ‚ˆÙ[‹—Û\Ù×ØÛİ[
+ÏHBˆÛÛ[YBˆÙ[‹—Ü™XÛÜ™ÙXÛÙY
+XÛÙYÊBˆ^Ù\[œİ\ÜYİ™X[Q\œ›Üˆ\ÈN‚ˆÙ[‹—İÛÜšÙ\—Ù\œ›ÜˆHBˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆÙ[‹˜Ø[Ùœ›ÛWİ™XY
+Ù[‹™^]ŠBˆ^Ù\^Ù\[Ûˆ\ÈN‚ˆYˆÙ[‹—ÜİÜÙ›YÎ‚ˆ™]\›‚ˆÙ[‹—İÛÜšÙ\—Ù\œ›ÜˆHBˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆÙ[‹˜Ø[Ùœ›ÛWİ™XY
+Ù[‹™^]JB‚ˆYˆÜ™XÛÜ™ÙXÛÙY
+Ù[‹XÛÙYˆXİÜİ‹[WK[Y\İ[\ˆ›Ø]
+HOˆ›Û™N‚ˆˆˆ“Y\™ÙHÛ™HÛÜšÙ\ˆ™\İ[Ú[HÛ[™ÈHÚ\™Y\İ]HØÚËˆˆˆ‚ˆÚ]Ù[‹—Üİ]WÛØÚÎ‚ˆÙ[‹—Û\Ù×ØÛİ[
+ÏHBˆXØ[ÈHXÛÙY™Ù]
+šXØ[ÈŠBˆYˆ›İXØ[Î‚ˆ™]\›‚ˆİ]HHÙ[‹—Üİ]K™Ù]
+XØ[ÊBˆYˆİ]H\È›Û™N‚ˆİ]HHÈ—Ùš\œİÜÙY[ˆˆ[Y\İ[\—Û\İÜÙY[ˆˆ[Y\İ[\BˆÙ[‹—Üİ]VÚXØ[×HHİ]Bˆ›ÜˆÙ^H[ˆÕPÒÑQÑ’QSÎ‚ˆ˜[HXÛÙY™Ù]
+Ù^JBˆYˆ˜[\È›İ›Û™N‚ˆİ]VÚÙ^WHH˜[ˆİ]VÈ—Û\İÜÙY[ˆ—HH[Y\İ[\‚ˆYˆÜÛ˜\ÚİÜİ]JÙ[ŠHOˆ\İİ\VÜİ‹XİÜİ‹[WWWN‚ˆˆˆ”™]\›ˆHİX›KY\KY[›İYÚXÛÜYYÛ˜\Úİ›ÜˆRH™[™\š[™Ëˆˆˆ‚ˆÚ]Ù[‹—Üİ]WÛØÚÎ‚ˆ™]\›ˆÊXØ[Ëİ]K˜ÛÜJ
+JH›ÜˆXØ[Ëİ]H[ˆÙ[‹—Üİ]Kš][\Ê
+WB‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBˆÈ\š[ÙXÈ™Yœ™\ÚˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚ˆYˆØ\WØÛÛ[[—ÜÙ]
+Ù[‹ÚYˆ[
+HOˆ›Û™N‚ˆÛÛ[[œÈHÜXÚ×ØÛÛ[[œÊÚY
+BˆYˆÛÛ[[œÈOHÙ[‹—ØÛÛ[[œÈ[™Ù[‹—Û\İİÚYH‚ˆ™]\›‚ˆÙ[‹—ØÛÛ[[œÈHÛÛ[[œÂˆÙ[‹—Û\İİÚYHÚYˆN‚ˆX›HHÙ[‹œ]Y\WÛÛ™JˆØZ\˜Ü˜Y‹]UX›JBˆ^Ù\^Ù\[Û‚ˆ™]\›‚ˆX›K˜ÛX\ŠÛÛ[[œÏUYJBˆX›K˜YØÛÛ[[œÊ
+ØÛÛ[[œÊBˆÈÛÛ[[ˆÙ]Ú[™ÙY8¡¡ˆ[˜[Y]HH™[™\ˆØXÚHÛÈBˆÈ™^Ü™Yœ™\ÚİX›HÙ\ÈH[™XZ[‚ˆÙ[‹—Ü™[™\™YÚÙ^\ÈH×BˆÙ[‹—Ü™[™\™YØÛÛ[[œÈHÛÛ[[œÂˆÙ[‹—Ü™[™\™YØÙ[ÈHßB‚ˆYˆÜ™Yœ™\ÚİX›JÙ[ŠHOˆ›Û™N‚ˆN‚ˆX›HHÙ[‹œ]Y\WÛÛ™JˆØZ\˜Ü˜Y‹]UX›JBˆ^Ù\^Ù\[Û‚ˆ™]\›‚ˆˆÈ™XXİÈÚYœ˜XÚÙ]Ú[™Ù\È]™[ˆYˆÛ—Ü™\Ú^™HY‰İˆÈš\™H
+^X[ØØØ\Ú[Û˜[HÛØ[\ØÙ\È™\Ú^™H]™[ÊK‚ˆYˆÜXÚ×ØÛÛ[[œÊÚ^™KÚY
+HOHÙ[‹—ØÛÛ[[œÎ‚ˆÙ[‹—Ø\WØÛÛ[[—ÜÙ]
+Ù[‹œÚ^™KÚY
+B‚ˆ›İÈHÛ›İÊ
+Bˆİ]Ù™ˆH›İÈHÒS•TPÕU‘WÑVT‘B‚ˆÛ˜\ÚİHÙ[‹—ÜÛ˜\ÚİÜİ]J
+B‚ˆÈš[\‚ˆš[\™Yˆ\İİ\VÜİ‹XİÜİ‹[WWWHH×Bˆ]Y\HHÙ[‹—ÜÙX\˜ÚÜ]Y\K›İÙ\Š
+Bˆ›ÜˆXØ[Ëİ]H[ˆÛ˜\Úİ‚ˆ\İÜÙY[ˆHİ]K™Ù]
+—Û\İÜÙY[ˆ‹Œ
+BˆYˆ\İÜÙY[ˆİ]Ù™‚ˆÛÛ[YBˆYˆ]Y\N‚ˆØ[ÚYÛˆHİŠİ]K™Ù]
+˜Ø[ÚYÛˆŠHÜˆˆŠK›İÙ\Š
+BˆYˆ]Y\H›İ[ˆXØ[Ë›İÙ\Š
+H[™]Y\H›İ[ˆØ[ÚYÛ‚ˆÛÛ[YBˆš[\™Y˜\[™
 
+XØ[Ëİ]JJB‚ˆÈÛÜˆÙ^HHÔÓÔ•ÒÑVTÖÜÙ[‹—ÜÛÜÚ[™^Bˆš[\™YœÛÜ
+Ù^O[[X™H][NˆÜÛÜİ˜[YJ][VÌK][VÌWKÙ^JJBˆYˆ›İÙ[‹—ÜÛÜØ\ØÎ‚ˆš[\™Yœ™]™\œÙJ
+B‚ˆ\Ú\™YÚÙ^\ÈHÚXØ[È›ÜˆXØ[ËÈ[ˆš[\™YBˆÛÛ[[œÈHÙ[‹—ØÛÛ[[œÂ‚ˆÈ˜\İ]ˆYˆHÙ]S‘Ü™\ˆÙˆ›İÜÈ\È[˜Ú[™ÙYˆÈ\]HÛ›HÙ[ÈÚÜÙH˜[Y\ÈXİX[HÚ[™ÙYˆ]›ÚYÈˆÈHÛX\‹X[™\™XZ[]Ú\\Èİ\œÛÜ‹ÜØÜ›Ûİ]H[™ˆÈXZÙ\ÈHÚÛHX›H›\Ú]™\HXÚË‚ˆYˆ\Ú\™YÚÙ^\ÈOHÙ[‹—Ü™[™\™YÚÙ^\È[™ÛÛ[[œÈOHÙ[‹—Ü™[™\™YØÛÛ[[œÎ‚ˆ›ÜˆXØ[Ëİ]H[ˆš[\™Y‚ˆ™]×ØÙ[ÈHÜ›İ×Ù›Ü—Üİ]JXØ[Ëİ]K›İËÛÛ[[œÊBˆÛØÙ[ÈHÙ[‹—Ü™[™\™YØÙ[Ë™Ù]
+XØ[ÊBˆYˆÛØÙ[ÈOH™]×ØÙ[Î‚ˆÛÛ[YBˆN‚ˆ›İ×ÚYHX›K™Ù]Ü›İ×Ú[™^
+XØ[ÊBˆ^Ù\^Ù\[Û‚ˆÛÛ[YBˆ›ÜˆÛÛÚY™]×İ˜[[ˆ[[Y\˜]J™]×ØÙ[ÊN‚ˆYˆ
+ˆÛØÙ[È\È›İ›Û™Bˆ[™ÛÛÚY[ŠÛØÙ[ÊBˆ[™ÛØÙ[ÖØÛÛÚYHOH™]×İ˜[ˆ
+N‚ˆÛÛ[YBˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆX›K\]WØÙ[Ø]
+ˆÛÛÜ™[˜]J›İ×ÚYÛÛÚY
+Kˆ™]×İ˜[ˆ\]WİÚYQ˜[ÙKˆ
+BˆÙ[‹—Ü™[™\™YØÙ[ÖÚXØ[×HH™]×ØÙ[Âˆ™]\›‚ˆÈ™XZ[]ˆ›İÈÙ]ÜˆÜ™\ˆÚ[™ÙY
+™]ÈZ\˜Ü˜YˆÈ^\™YZ\˜Ü˜Y\Ù\‹]šYÙÙ\™YÛÜÚ[™ÙJKˆØ]™HBˆÈPĞSÈ[™\ˆHİ\œÛÜˆ[™HØÜ›ÛÙ™œÙ]ÛÈHšY]ÂˆÈİ^\È[˜ÚÜ™YXÜ›ÜÜÈH™XZ[‚ˆ™]—ÚXØ[Îˆİˆ›Û™HH›Û™BˆN‚ˆYˆX›Kœ›İ×ØÛİ[[™X›K˜İ\œÛÜ—Ü›İÈH‚ˆÙ[ÚÙ^HHX›K˜ÛÛÜ™[˜]Wİ×ØÙ[ÚÙ^JÛÛÜ™[˜]JX›K˜İ\œÛÜ—Ü›İË
+JBˆ™]—ÚXØ[ÈHÙ[ÚÙ^Kœ›İ×ÚÙ^K˜[YBˆ^Ù\^Ù\[Û‚ˆ\ÜÂˆ™]—ÜØÜ›ÛŞHHX›KœØÜ›ÛŞB‚ˆX›K˜ÛX\ŠÛÛ[[œÏQ˜[ÙJBˆ™[™\™YØÙ[ÎˆXİÜİ‹\İÜİ—WHHßBˆ›ÜˆXØ[Ëİ]H[ˆš[\™Y‚ˆÙ[ÈHÜ›İ×Ù›Ü—Üİ]JXØ[Ëİ]K›İËÛÛ[[œÊBˆX›K˜YÜ›İÊ
+˜Ù[ËÙ^OZXØ[ÊBˆ™[™\™YØÙ[ÖÚXØ[×HHÙ[ÂˆÙ[‹—Ü™[™\™YØÙ[ÈH™[™\™YØÙ[ÂˆÙ[‹—Ü™[™\™YÚÙ^\ÈH\Ú\™YÚÙ^\ÂˆÙ[‹—Ü™[™\™YØÛÛ[[œÈHÛÛ[[œÂ‚ˆÈ™\İÜ™Hİ\œÛÜˆHPĞSÈÙ^H
+›İH›İÈ[™^8 %İX›BˆÈ[™XÙ\ÈÚYY\ˆH™K\ÛÜ
+KˆØÜ›ÛQ˜[ÙHÙY\ÈHšY]ÂˆÈÚ\™H]Ø\ÎÈØÜ›ÛİÈ™[İÈ[ˆ[œÈ]^XİK‚ˆYˆ™]—ÚXØ[È\È›İ›Û™N‚ˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆ™]×Ü›İÈHX›K™Ù]Ü›İ×Ú[™^
+™]—ÚXØ[ÊBˆX›K›[İ™WØİ\œÛÜŠ›İÏ[™]×Ü›İËØÜ›ÛQ˜[ÙJBˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆX›KœØÜ›ÛİÊO\™]—ÜØÜ›ÛÛİ][š[X]OQ˜[ÙJB‚ˆYˆÜ™Yœ™\Úİ]JÙ[ŠHOˆ›Û™N‚ˆ›İÈHÛ›İÊ
+Bˆİ]Ù™ˆH›İÈHÒS•TPÕU‘WÑVT‘BˆÛ˜\ÚİHÙ[‹—ÜÛ˜\ÚİÜİ]J
+Bˆ—ØZ\˜Ü˜YHİ[JˆH›ÜˆËİ]H[ˆÛ˜\ÚİYˆİ]K™Ù]
+—Û\İÜÙY[ˆ‹Œ
+HHİ]Ù™‚ˆ
+BˆÚ]Ù[‹—Üİ]WÛØÚÎ‚ˆ\Ù×ØÛİ[HÙ[‹—Û\Ù×ØÛİ[ˆÛÜÛX™[HÔÓÔ•ÓP‘SË™Ù]
+ÔÓÔ•ÒÑVTÖÜÙ[‹—ÜÛÜÚ[™^KÈŠBˆ\™Xİ[ÛˆH˜\ØÈˆYˆÙ[‹—ÜÛÜØ\ØÈ[ÙH™\ØÈ‚ˆÙX\˜ÚØš]HˆˆŞÜÙ[‹—ÜÙX\˜ÚÜ]Y\_HˆYˆÙ[‹—ÜÙX\˜ÚÜ]Y\H[ÙHˆ‚ˆÙ[‹œİX—İ]HH
+ˆˆÜÙ[‹—ÚÜİNÜÙ[‹—ÜÜH‚ˆˆÛ—ØZ\˜Ü˜YHKØÈÛ\Ù×ØÛİ[H\ÙÜÈˆˆˆœÛÜ^ÜÛÜÛX™[NÙ\™Xİ[ÛŸ^ÜÙX\˜ÚØš]H‚ˆ
+B‚ˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKBˆÈXİ[ÛœÂˆÈKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKB‚ˆYˆXİ[Û—Øİ\œÛÜ—ÙİÛŠÙ[ŠHOˆ›Û™N‚ˆN‚ˆX›HHÙ[‹œ]Y\WÛÛ™JˆØZ\˜Ü˜Y‹]UX›JBˆ^Ù\^Ù\[Û‚ˆ™]\›‚ˆX›K˜Xİ[Û—Øİ\œÛÜ—ÙİÛŠ
+B‚ˆYˆXİ[Û—Øİ\œÛÜ—İ\
+Ù[ŠHOˆ›Û™N‚ˆN‚ˆX›HHÙ[‹œ]Y\WÛÛ™JˆØZ\˜Ü˜Y‹]UX›JBˆ^Ù\^Ù\[Û‚ˆ™]\›‚ˆX›K˜Xİ[Û—Øİ\œÛÜ—İ\
 
-def _sort_value(icao: str, state: dict[str, Any], key: str) -> Any:
-    """Return a sortable value for the given sort key.
+B‚ˆYˆXİ[Û—Øİ\œÛÜ—ÚÛYJÙ[ŠHOˆ›Û™N‚ˆN‚ˆX›HHÙ[‹œ]Y\WÛÛ™JˆØZ\˜Ü˜Y‹]UX›JBˆ^Ù\^Ù\[Û‚ˆ™]\›‚ˆYˆX›Kœ›İ×ØÛİ[‚ˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆX›K›[İ™WØİ\œÛÜŠ›İÏL
+B‚ˆYˆXİ[Û—Øİ\œÛÜ—Ù[™
+Ù[ŠHOˆ›Û™N‚ˆN‚ˆX›HHÙ[‹œ]Y\WÛÛ™JˆØZ\˜Ü˜Y‹]UX›JBˆ^Ù\^Ù\[Û‚ˆ™]\›‚ˆYˆX›Kœ›İ×ØÛİ[‚ˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆX›K›[İ™WØİ\œÛÜŠ›İÏ]X›Kœ›İ×ØÛİ[HJB‚ˆYˆXİ[Û—ØŞXÛWÜÛÜ
+Ù[ŠHOˆ›Û™N‚ˆÙ[‹—ÜÛÜÚ[™^H
+Ù[‹—ÜÛÜÚ[™^
+ÈJH	H[ŠÔÓÔ•ÒÑVTÊBˆÙ[‹—Ü™Yœ™\ÚİX›J
+BˆÙ[‹—Ü™Yœ™\Úİ]J
+B‚ˆYˆXİ[Û—İÙÙÛWÜÛÜÙ\ŠÙ[ŠHOˆ›Û™N‚ˆÙ[‹—ÜÛÜØ\ØÈH›İÙ[‹—ÜÛÜØ\ØÂˆÙ[‹—Ü™Yœ™\ÚİX›J
+BˆÙ[‹—Ü™Yœ™\Úİ]J
+B‚ˆYˆXİ[Û—İÙÙÛWÜÙX\˜Ú
+Ù[ŠHOˆ›Û™N‚ˆN‚ˆÙX\˜ÚHÙ[‹œ]Y\WÛÛ™JˆÜÙX\˜Ú‹[œ]
+Bˆ^Ù\^Ù\[Û‚ˆ™]\›‚ˆYˆ›İÙ[‹—ÜÙX\˜Úİš\ÚX›N‚ˆÈÜ[š[™ÈH˜\ˆ™[Y[X™\ˆHÛÛ[Z]Y]Y\HÛÂˆÈ\ØØ\HØ[ˆ›Û˜XÚÈYˆH\Ù\ˆØ[˜Ù[Ë‚ˆÙ[‹—ÜÙX\˜ÚØ˜XÚİ\HÙ[‹—ÜÙX\˜ÚÜ]Y\BˆÙX\˜Ú˜[YHHÙ[‹—ÜÙX\˜ÚÜ]Y\BˆÙX\˜Ú™\Ü^HHYBˆÙ[‹—ÜÙX\˜Úİš\ÚX›HHYBˆÙX\˜Ú™›Øİ\Ê
+B‚ˆ\Ş[˜ÈYˆXİ[Û—Ü]Z]
+Ù[ŠHOˆ›Û™N‚ˆÈÛÛ^X]Ø\™NˆÚ[HHÙX\˜Ú˜\ˆ\ÈÜ[‹\ØØ\KÜBˆÈ\ØØ\™ÈH[‹\›ÙÜ™\ÜÈ]Y\H[™ÛÜÙ\ÈH˜\ˆ˜]\‚ˆÈ[ˆ]Z][™ÈH\ˆ\È]ÈH[œ]ÚYÙ][ÛÂˆÈ™XÙZ]™HH\ÈH\YÚ\˜Xİ\ˆ
+H\È›İš[Üš]JK‚ˆYˆÙ[‹—ÜÙX\˜Úİš\ÚX›N‚ˆÙ[‹—ÜÙX\˜ÚÜ]Y\HHÙ[‹—ÜÙX\˜ÚØ˜XÚİ\ˆÙ[‹—ÚYWÜÙX\˜Ú
 
-    Missing fields always sort to the end (largest value under
-    ascending, smallest under descending).
-    """
-    if key == "last_seen":
-        return state.get("_last_seen", 0.0)
-    if key == "icao":
-        return icao
-    if key == "callsign":
-        return state.get("callsign") or "\uffff"
-    if key == "altitude":
-        v = state.get("altitude")
-        return float("inf") if v is None else float(v)
-    if key == "groundspeed":
-        v = state.get("groundspeed")
-        return float("inf") if v is None else float(v)
-    if key == "vertical_rate":
-        v = state.get("vertical_rate") or state.get("baro_vertical_rate")
-        return float("inf") if v is None else float(v)
-    return 0
+BˆÙ[‹—Ü™Yœ™\ÚİX›J
+BˆÙ[‹—Ü™Yœ™\Úİ]J
+Bˆ™]\›‚ˆÙ[‹™^]
+
+B‚ˆYˆÚYWÜÙX\˜Ú
+Ù[ŠHOˆ›Û™N‚ˆN‚ˆÙX\˜ÚHÙ[‹œ]Y\WÛÛ™JˆÜÙX\˜Ú‹[œ]
+BˆÙX\˜Ú™\Ü^HH˜[ÙBˆ^Ù\^Ù\[Û‚ˆ\ÜÂˆÙ[‹—ÜÙX\˜Úİš\ÚX›HH˜[ÙBˆÚ]ÛÛ^X‹œİ\™\ÜÊ^Ù\[ÛŠN‚ˆÙ[‹œ]Y\WÛÛ™JˆØZ\˜Ü˜Y‹]UX›JK›Øİ\Ê
+B‚ˆYˆÛ—Ú[œ]ØÚ[™ÙY
+Ù[‹]™[ˆ[œ]Ú[™ÙY
+HOˆ›Û™N‚ˆÈ]™HÙX\˜Úˆš[\ˆHX›H\ÈH\Ù\ˆ\\Ë‚ˆYˆ]™[š[œ]šYOHœÙX\˜Ú‚ˆ™]\›‚ˆÙ[‹—ÜÙX\˜ÚÜ]Y\HH]™[˜[YBˆÙ[‹—Ü™Yœ™\ÚİX›J
+BˆÙ[‹—Ü™Yœ™\Úİ]J
+B‚ˆYˆÛ—Ú[œ]ÜİX›Z]Y
+Ù[‹]™[ˆ[œ]”İX›Z]Y
+HOˆ›Û™N‚ˆÈ[\ˆÛÛ[Z]ÈH]Y\H
+[™XYH\YYšXBˆÈÛ—Ú[œ]ØÚ[™ÙY
+KˆYHH˜\ˆ[™™]\›ˆ›Øİ\ÈÂˆÈHX›K‚ˆYˆ]™[š[œ]šYOHœÙX\˜Ú‚ˆ™]\›‚ˆÙ[‹—ÚYWÜÙX\˜Ú
 
-
-class ModesLiveApp(App[int]):
-    """Interactive textual App for ``modes live --tui``.
-
-    Owns the terminal, spawns a worker thread to drain
-    ``NetworkSource``, and paints the shared per-aircraft state
-    dict into a ``DataTable`` on a 4 Hz timer.
-    """
-
-    TITLE = "pyModeS live"
-
-    CSS = """
-    Screen {
-        layout: vertical;
-    }
-    #aircraft-container {
-        height: 1fr;
-        padding: 0 1;
-    }
-    DataTable {
-        height: 1fr;
-        border: round $accent;
-    }
-    #search {
-        height: 1;
-        border: none;
-        background: $surface;
-    }
-    """
-
-    # q/escape are NOT priority so the Input widget receives them
-    # while the user is typing a search query. action_quit is
-    # context-aware: it cancels an active search first and only
-    # exits the app when the search bar is hidden.
-    BINDINGS: ClassVar[list[Binding | tuple[str, str] | tuple[str, str, str]]] = [
-        Binding("q", "quit", "Quit"),
-        Binding("escape", "quit", "Quit", show=False),
-        Binding("j", "cursor_down", "Down", show=False),
-        Binding("k", "cursor_up", "Up", show=False),
-        Binding("g", "cursor_home", "Top"),
-        Binding("G", "cursor_end", "Bottom"),
-        Binding("s", "cycle_sort", "Sort"),
-        Binding("r", "toggle_sort_dir", "Reverse"),
-        Binding("slash", "toggle_search", "Search"),
-    ]
-
-    def __init__(
-        self,
-        args: argparse.Namespace,
-        pipe: PipeDecoder,
-        source: NetworkSource,
-    ) -> None:
-        super().__init__()
-        self._args = args
-        self._pipe = pipe
-        self._source = source
-        self._host = source.host
-        self._port = source.port
-        self.sub_title = f"{self._host}:{self._port}"
-
-        # Shared per-aircraft state. Both the outer mapping and each nested
-        # aircraft dictionary are protected by this lock. UI rendering works
-        # only with copied snapshots, keeping the critical section short.
-        self._state: dict[str, dict[str, Any]] = {}
-        self._state_lock = threading.Lock()
-        self._msg_count: int = 0
-        self._worker_error: BaseException | None = None
-        self._stop_flag: bool = False
-        self._worker_thread: threading.Thread | None = None
-
-        # UI state. Default sort = icao ascending: gives a stable
-        # row order so rows don't visibly jump every tick. Sorting
-        # by last_seen (the old default) caused every arriving
-        # message to reshuffle the table and flash the view.
-        self._sort_index: int = _SORT_KEYS.index("icao")
-        self._sort_asc: bool = True
-        self._search_query: str = ""
-        self._search_backup: str = ""
-        self._search_visible: bool = False
-        self._columns: tuple[str, ...] = _COLUMNS_SM
-        self._last_width: int = -1
-
-        # Cache of what's currently painted in the DataTable, used
-        # to drive diff updates so a per-tick refresh only touches
-        # cells whose values actually changed. A full clear+re-add
-        # is done only when the set or order of rows changes.
-        self._rendered_keys: list[str] = []
-        self._rendered_columns: tuple[str, ...] = ()
-        self._rendered_cells: dict[str, list[str]] = {}
-
-    # ------------------------------------------------------------------
-    # Composition + lifecycle
-    # ------------------------------------------------------------------
-
-    def compose(self) -> ComposeResult:
-        yield Header(show_clock=True)
-        with Container(id="aircraft-container"):
-            yield DataTable(
-                id="aircraft",
-                cursor_type="row",
-                zebra_stripes=True,
-            )
-        yield Input(id="search", placeholder="search icao or callsign")
-        yield Footer()
-
-    def on_mount(self) -> None:
-        # Hide the inline search bar until the user presses "/".
-        self.query_one("#search", Input).display = False
-
-        # Configure the DataTable columns based on the initial
-        # terminal width.
-        self._apply_column_set(self.size.width)
-
-        # Start the worker thread that drains NetworkSource.
-        self._worker_thread = threading.Thread(
-            target=self._worker_loop, daemon=True, name="pyModeS-live-tui-worker"
-        )
-        self._worker_thread.start()
-
-        # 4 Hz table refresh and 1 Hz title refresh.
-        self.set_interval(0.25, self._refresh_table)
-        self.set_interval(1.0, self._refresh_title)
-
-    def on_unmount(self) -> None:
-        # Signal the worker to stop and close the source to unblock recv().
-        self._stop_flag = True
-        self._source.close()
-
-    def on_resize(self, event: Any) -> None:
-        # Re-lay out columns if the width bracket changed.
-        self._apply_column_set(self.size.width)
-
-    # ------------------------------------------------------------------
-    # Worker thread
-    # ------------------------------------------------------------------
-
-    def _worker_loop(self) -> None:
-        try:
-            for hex_msg, ts in self._source:
-                if self._stop_flag:
-                    break
-                try:
-                    decoded = self._pipe.decode(hex_msg, timestamp=ts)
-                except Exception:
-                    with self._state_lock:
-                        self._msg_count += 1
-                    continue
-                self._record_decoded(decoded, ts)
-        except UnsupportedStreamError as e:
-            self._worker_error = e
-            with contextlib.suppress(Exception):
-                self.call_from_thread(self.exit, 2)
-        except Exception as e:
-            if self._stop_flag:
-                return
-            self._worker_error = e
-            with contextlib.suppress(Exception):
-                self.call_from_thread(self.exit, 1)
-
-    def _record_decoded(self, decoded: dict[str, Any], timestamp: float) -> None:
-        """Merge one worker result while holding the shared-state lock."""
-        with self._state_lock:
-            self._msg_count += 1
-            icao = decoded.get("icao")
-            if not icao:
-                return
-            state = self._state.get(icao)
-            if state is None:
-                state = {"_first_seen": timestamp, "_last_seen": timestamp}
-                self._state[icao] = state
-            for key in _TRACKED_FIELDS:
-                val = decoded.get(key)
-                if val is not None:
-                    state[key] = val
-            state["_last_seen"] = timestamp
-
-    def _snapshot_state(self) -> list[tuple[str, dict[str, Any]]]:
-        """Return a stable, deeply-enough-copied snapshot for UI rendering."""
-        with self._state_lock:
-            return [(icao, state.copy()) for icao, state in self._state.items()]
-
-    # ------------------------------------------------------------------
-    # Periodic refresh
-    # ------------------------------------------------------------------
-
-    def _apply_column_set(self, width: int) -> None:
-        columns = _pick_columns(width)
-        if columns == self._columns and self._last_width >= 0:
-            return
-        self._columns = columns
-        self._last_width = width
-        try:
-            table = self.query_one("#aircraft", DataTable)
-        except Exception:
-            return
-        table.clear(columns=True)
-        table.add_columns(*columns)
-        # Column set changed â†’ invalidate the render cache so the
-        # next _refresh_table does a full rebuild.
-        self._rendered_keys = []
-        self._rendered_columns = columns
-        self._rendered_cells = {}
-
-    def _refresh_table(self) -> None:
-        try:
-            table = self.query_one("#aircraft", DataTable)
-        except Exception:
-            return
-
-        # React to width bracket changes even if on_resize didn't
-        # fire (textual occasionally coalesces resize events).
-        if _pick_columns(self.size.width) != self._columns:
-            self._apply_column_set(self.size.width)
-
-        now = _now()
-        cutoff = now - _INTERACTIVE_EXPIRE
-
-        snapshot = self._snapshot_state()
-
-        # Filter
-        filtered: list[tuple[str, dict[str, Any]]] = []
-        query = self._search_query.lower()
-        for icao, state in snapshot:
-            last_seen = state.get("_last_seen", 0.0)
-            if last_seen < cutoff:
-                continue
-            if query:
-                callsign = str(state.get("callsign") or "").lower()
-                if query not in icao.lower() and query not in callsign:
-                    continue
-            filtered.append((icao, state))
-
-        # Sort
-        key = _SORT_KEYS[self._sort_index]
-        filtered.sort(key=lambda item: _sort_value(item[0], item[1], key))
-        if not self._sort_asc:
-            filtered.reverse()
-
-        desired_keys = [icao for icao, _ in filtered]
-        columns = self._columns
-
-        # Fast path: if the set AND order of rows is unchanged,
-        # update only cells whose values actually changed. Avoids
-        # the clear-and-rebuild that wipes cursor/scroll state and
-        # makes the whole table flash every tick.
-        if desired_keys == self._rendered_keys and columns == self._rendered_columns:
-            for icao, state in filtered:
-                new_cells = _row_for_state(icao, state, now, columns)
-                old_cells = self._rendered_cells.get(icao)
-                if old_cells == new_cells:
-                    continue
-                try:
-                    row_idx = table.get_row_index(icao)
-                except Exception:
-                    continue
-                for col_idx, new_val in enumerate(new_cells):
-                    if (
-                        old_cells is not None
-                        and col_idx < len(old_cells)
-                        and old_cells[col_idx] == new_val
-                    ):
-                        continue
-                    with contextlib.suppress(Exception):
-                        table.update_cell_at(
-                            Coordinate(row_idx, col_idx),
-                            new_val,
-                            update_width=False,
-                        )
-                self._rendered_cells[icao] = new_cells
-            return
-
-        # Rebuild path: row set or order changed (new aircraft,
-        # expired aircraft, user-triggered sort change). Save the
-        # ICAO under the cursor and the scroll offset so the view
-        # stays anchored across the rebuild.
-        prev_icao: str | None = None
-        try:
-            if table.row_count and table.cursor_row >= 0:
-                cell_key = table.coordinate_to_cell_key(Coordinate(table.cursor_row, 0))
-                prev_icao = cell_key.row_key.value
-        except Exception:
-            pass
-        prev_scroll_y = table.scroll_y
-
-        table.clear(columns=False)
-        rendered_cells: dict[str, list[str]] = {}
-        for icao, state in filtered:
-            cells = _row_for_state(icao, state, now, columns)
-            table.add_row(*cells, key=icao)
-            rendered_cells[icao] = cells
-        self._rendered_cells = rendered_cells
-        self._rendered_keys = desired_keys
-        self._rendered_columns = columns
-
-        # Restore cursor by ICAO key (not by row index â€” indices
-        # shift after a re-sort). scroll=False keeps the viewport
-        # where it was; scroll_to below then pins it exactly.
-        if prev_icao is not None:
-            with contextlib.suppress(Exception):
-                new_row = table.get_row_index(prev_icao)
-                table.move_cursor(row=new_row, scroll=False)
-        with contextlib.suppress(Exception):
-            table.scroll_to(y=prev_scroll_y, animate=False)
-
-    def _refresh_title(self) -> None:
-        now = _now()
-        cutoff = now - _INTERACTIVE_EXPIRE
-        snapshot = self._snapshot_state()
-        n_aircraft = sum(
-            1 for _, state in snapshot if state.get("_last_seen", 0.0) >= cutoff
-        )
-        with self._state_lock:
-            msg_count = self._msg_count
-        sort_label = _SORT_LABELS.get(_SORT_KEYS[self._sort_index], "?")
-        direction = "asc" if self._sort_asc else "desc"
-        search_bit = f" /{self._search_query}" if self._search_query else ""
-        self.sub_title = (
-            f"{self._host}:{self._port}  "
-            f"{n_aircraft} a/c  {msg_count} msgs  "
-            f"sort={sort_label}:{direction}{search_bit}"
-        )
-
-    # ------------------------------------------------------------------
-    # Actions
-    # ------------------------------------------------------------------
-
-    def action_cursor_down(self) -> None:
-        try:
-            table = self.query_one("#aircraft", DataTable)
-        except Exception:
-            return
-        table.action_cursor_down()
-
-    def action_cursor_up(self) -> None:
-        try:
-            table = self.query_one("#aircraft", DataTable)
-        except Exception:
-            return
-        table.action_cursor_up()
-
-    def action_cursor_home(self) -> None:
-        try:
-            table = self.query_one("#aircraft", DataTable)
-        except Exception:
-            return
-        if table.row_count:
-            with contextlib.suppress(Exception):
-                table.move_cursor(row=0)
-
-    def action_cursor_end(self) -> None:
-        try:
-            table = self.query_one("#aircraft", DataTable)
-        except Exception:
-            return
-        if table.row_count:
-            with contextlib.suppress(Exception):
-                table.move_cursor(row=table.row_count - 1)
-
-    def action_cycle_sort(self) -> None:
-        self._sort_index = (self._sort_index + 1) % len(_SORT_KEYS)
-        self._refresh_table()
-        self._refresh_title()
-
-    def action_toggle_sort_dir(self) -> None:
-        self._sort_asc = not self._sort_asc
-        self._refresh_table()
-        self._refresh_title()
-
-    def action_toggle_search(self) -> None:
-        try:
-            search = self.query_one("#search", Input)
-        except Exception:
-            return
-        if not self._search_visible:
-            # Opening the bar: remember the committed query so
-            # escape can roll back if the user cancels.
-            self._search_backup = self._search_query
-            search.value = self._search_query
-            search.display = True
-            self._search_visible = True
-        search.focus()
-
-    async def action_quit(self) -> None:
-        # Context-aware: while the search bar is open, escape/q
-        # discards the in-progress query and closes the bar rather
-        # than quitting the app. This lets the Input widget also
-        # receive q as a typed character (q is not priority).
-        if self._search_visible:
-            self._search_query = self._search_backup
-            self._hide_search()
-            self._refresh_table()
-            self._refresh_title()
-            return
-        self.exit(0)
-
-    def _hide_search(self) -> None:
-        try:
-            search = self.query_one("#search", Input)
-            search.display = False
-        except Exception:
-            pass
-        self._search_visible = False
-        with contextlib.suppress(Exception):
-            self.query_one("#aircraft", DataTable).focus()
-
-    def on_input_changed(self, event: Input.Changed) -> None:
-        # Live search: filter the table as the user types.
-        if event.input.id != "search":
-            return
-        self._search_query = event.value
-        self._refresh_table()
-        self._refresh_title()
-
-    def on_input_submitted(self, event: Input.Submitted) -> None:
-        # Enter commits the query (already applied via
-        # on_input_changed). Hide the bar and return focus to
-        # the table.
-        if event.input.id != "search":
-            return
-        self._hide_search()
-
-
-def _now() -> float:
-    import time
-
-    return time.time()
-
-
-def run_tui_app(
-    args: argparse.Namespace,
-    pipe: PipeDecoder,
-    source: NetworkSource,
-) -> int:
-    """Run the textual App until the user quits.
-
-    Returns the exit code: 0 for a clean quit, 1 for an internal
-    error, 2 for an UnsupportedStreamError raised by the worker
-    thread.
-    """
-    app = ModesLiveApp(args, pipe, source)
-    exit_code = app.run()
-    err = app._worker_error
-    if err is not None:
-        import sys
-
-        if isinstance(err, UnsupportedStreamError):
-            print(f"modes live: error: {err}", file=sys.stderr)
-            return 2
-        print(f"modes live: error: {err}", file=sys.stderr)
-        return 1
-    if isinstance(exit_code, int):
-        return exit_code
-    return 0
+B‚‚™YˆÛ›İÊ
+HOˆ›Ø]‚ˆ[\Ü[YB‚ˆ™]\›ˆ[YK[YJ
+B‚‚™Yˆ[—İZWØ\
+ˆ\™ÜÎˆ\™Ü\œÙK“˜[Y\ÜXÙKˆ\Nˆ\QXÛÙ\‹ˆÛİ\˜ÙNˆ™]ÛÜšÔÛİ\˜ÙKŠHOˆ[‚ˆˆˆ”[ˆH^X[\[[H\Ù\ˆ]Z]Ë‚‚ˆ™]\›œÈH^]ÛÙNˆ›ÜˆHÛX[ˆ]Z]H›Üˆ[ˆ[\›˜[ˆ\œ›Ü‹ˆ›Üˆ[ˆ[œİ\ÜYİ™X[Q\œ›Üˆ˜Z\ÙYHHÛÜšÙ\‚ˆ™XYˆˆˆ‚ˆ\H[Ù\Ó]™P\
+\™ÜË\KÛİ\˜ÙJBˆ^]ØÛÙHH\œ[Š
+Bˆ\œˆH\—İÛÜšÙ\—Ù\œ›Ü‚ˆYˆ\œˆ\È›İ›Û™N‚ˆ[\ÜŞ\Â‚ˆYˆ\Ú[œİ[˜ÙJ\œ‹[œİ\ÜYİ™X[Q\œ›ÜŠN‚ˆš[
+ˆ›[Ù\È]™Nˆ\œ›ÜˆÙ\œŸH‹š[O\Ş\Ëœİ\œŠBˆ™]\›ˆ‚ˆš[
+ˆ›[Ù\È]™Nˆ\œ›ÜˆÙ\œŸH‹š[O\Ş\Ëœİ\œŠBˆ™]\›ˆBˆYˆ\Ú[œİ[˜ÙJ^]ØÛÙK[
+N‚ˆ™]\›ˆ^]ØÛÙBˆ™]\›ˆ
