@@ -1,7 +1,7 @@
 [project]
 name = "pyModeS"
 version = "3.7.0"
-description = "Python Mode-S and ADS-B Decoder"
+description = "ADS-B Decoder EU: Python Mode-S and ADS-B decoder"
 authors = [{ name = "Junzi Sun", email = "git@junzis.com" }]
 license = { text = "GNU GPL v3" }
 readme = "README.md"
